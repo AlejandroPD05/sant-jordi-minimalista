@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Sant Jordi</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d32f2f;
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+            animation-delay: 3s;
+        }
+
+        p {
+            color: #5d4037;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+            animation-delay: 4s;
+        }
+
+        /* Animación de la Rosa */
+        .rose {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            transform: scale(1.5);
+            margin-bottom: 50px;
+        }
+
+        .petal {
+            width: 50px;
+            height: 50px;
+            background: #e91e63;
+            border-radius: 50% 50% 0 50%;
+            position: absolute;
+            opacity: 0;
+            transform-origin: bottom right;
+            animation: bloom 2s ease-in-out forwards;
+        }
+
+        .petal:nth-child(1) { animation-delay: 0.5s; transform: rotate(0deg); }
+        .petal:nth-child(2) { animation-delay: 1s; transform: rotate(90deg); background: #c2185b; }
+        .petal:nth-child(3) { animation-delay: 1.5s; transform: rotate(180deg); background: #d81b60; }
+        .petal:nth-child(4) { animation-delay: 2s; transform: rotate(270deg); background: #ad1457; }
+
+        .center {
+            width: 30px;
+            height: 30px;
+            background: #880e4f;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            z-index: 5;
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+            animation-delay: 2.5s;
+        }
+
+        .stem {
+            width: 4px;
+            height: 150px;
+            background: #2e7d32;
+            position: absolute;
+            top: 80px;
+            left: 48px;
+            border-radius: 2px;
+            transform-origin: top;
+            transform: scaleY(0);
+            animation: grow 1.5s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            to { opacity: 1; transform: scale(1.2) rotate(var(--rot)); }
+        }
+
+        @keyframes grow {
+            to { transform: scaleY(1); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rose">
+        <div class="stem"></div>
+        <div class="petal" style="--rot: 0deg"></div>
+        <div class="petal" style="--rot: 90deg"></div>
+        <div class="petal" style="--rot: 180deg"></div>
+        <div class="petal" style="--rot: 270deg"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="container">
+        <h1>¡Feliz Sant Jordi, miamooorrr!</h1>
+        <p>"Una rosa para la mujer que escribe los mejores capítulos de mi vida 💚"</p>
+    </div>
+
+</body>
+</html>
